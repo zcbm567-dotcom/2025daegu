@@ -1,0 +1,271 @@
+/* 해커 스타일 비밀번호 패드 */
+.pwpad-popup {
+    background: linear-gradient(135deg, #181c24 80%, #2a3a4a 100%);
+    color: #00ffea;
+    border: 2px solid #00ffea;
+    box-shadow: 0 0 24px #00ffea44, 0 2px 12px #000a;
+    font-family: 'Share Tech Mono', 'Consolas', monospace;
+    min-width: 340px;
+    max-width: 95vw;
+    padding: 36px 32px 24px 32px;
+    border-radius: 18px;
+    text-align: center;
+    letter-spacing: 2px;
+}
+.pwpad-title {
+    font-size: 1.3em;
+    margin-bottom: 18px;
+    color: #00ffea;
+    text-shadow: 0 0 8px #00ffea88;
+}
+.pwpad-input {
+    font-size: 2.2em;
+    letter-spacing: 18px;
+    margin-bottom: 18px;
+    color: #fff;
+    background: #222e33;
+    border-radius: 8px;
+    padding: 8px 0 8px 0;
+    box-shadow: 0 0 8px #00ffea44;
+    font-family: 'Share Tech Mono', 'Consolas', monospace;
+    transition: background 0.2s, color 0.2s;
+}
+.pwpad-wrong {
+    background: #ff0033 !important;
+    color: #fff !important;
+    animation: shake 0.4s;
+}
+@keyframes shake {
+    0% { transform: translateX(0); }
+    20% { transform: translateX(-8px); }
+    40% { transform: translateX(8px); }
+    60% { transform: translateX(-8px); }
+    80% { transform: translateX(8px); }
+    100% { transform: translateX(0); }
+}
+.pwpad-pad {
+    display: grid;
+    grid-template-columns: repeat(3, 60px);
+    grid-gap: 12px;
+    justify-content: center;
+    margin-bottom: 8px;
+}
+.pwpad-btn {
+    font-size: 1.3em;
+    background: #222e33;
+    color: #00ffea;
+    border: 2px solid #00ffea;
+    border-radius: 8px;
+    padding: 10px 0;
+    cursor: pointer;
+    box-shadow: 0 0 8px #00ffea44;
+    transition: background 0.15s, color 0.15s, border 0.15s;
+    font-family: 'Share Tech Mono', 'Consolas', monospace;
+}
+.pwpad-btn:hover {
+    background: #00ffea;
+    color: #181c24;
+    border: 2px solid #fff;
+}
+.pwpad-del {
+    grid-column: 1 / span 2;
+    background: #333a44;
+    color: #ffb300;
+    border: 2px solid #ffb300;
+}
+.pwpad-ok {
+    background: #00ffea;
+    color: #181c24;
+    border: 2px solid #fff;
+}
+/* 환영 메시지 애니메이션 */
+/* 전체 트랜지션 효과 */
+#transition-effect {
+    position: fixed;
+    left: 0; top: 0; right: 0; bottom: 0;
+    z-index: 3000;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(circle at 50% 50%, #fffbe6 0%, #ffe6f7 40%, #aeefff 100%);
+    transition: opacity 1.2s;
+}
+.show-trans {
+    opacity: 1;
+    animation: transFlash 1.8s cubic-bezier(.4,2,.6,1) 0s 1;
+}
+@keyframes transFlash {
+    0% { opacity: 1; filter: blur(0px); }
+    60% { opacity: 1; filter: blur(0px); }
+    100% { opacity: 0; filter: blur(8px); }
+}
+
+/* 팡파레(컨페티) 효과 */
+#confetti {
+    position: fixed;
+    left: 0; top: 0; right: 0; bottom: 0;
+    pointer-events: none;
+    z-index: 2500;
+}
+
+/* 환영 메시지 애니메이션 및 완전 제거 */
+#welcome-message {
+    position: fixed;
+    left: 0; top: 0; right: 0; bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(24,28,36,0.92);
+    color: #fff;
+    font-size: 2.8em;
+    font-family: 'Gmarket Sans', 'Pretendard', sans-serif;
+    z-index: 2000;
+    letter-spacing: 2px;
+    opacity: 1;
+    pointer-events: auto;
+    animation: welcomeFadeIn 1.2s cubic-bezier(.4,2,.6,1) 0s 1;
+    transition: opacity 1.2s cubic-bezier(.4,2,.6,1);
+}
+.hide-welcome {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1.2s cubic-bezier(.4,2,.6,1);
+    display: none !important;
+}
+@keyframes welcomeFadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+@import url('https://fonts.googleapis.com/css2?family=Gmarket+Sans:wght@700&display=swap');
+
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: 'Gmarket Sans', 'Pretendard', sans-serif;
+    background: #181c24;
+}
+
+#room {
+    position: relative;
+    width: 1024px;
+    height: 768px;
+    background: url('https://github.com/zcbm567-dotcom/2025daegu/blob/main/backround01.jpg?raw=true') no-repeat center/cover;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+    margin: 40px auto;
+    border-radius: 24px;
+    overflow: hidden;
+}
+
+.object {
+    position: absolute;
+    cursor: pointer;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    transition: transform 0.2s, box-shadow 0.2s, border 0.2s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    background: rgba(255,255,255,0.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.object:hover {
+    border: 2px solid #4af;
+    transform: scale(1.08);
+    box-shadow: 0 4px 16px #4af6, 0 2px 8px rgba(0,0,0,0.2);
+    background: rgba(80,180,255,0.08);
+}
+.object img {
+    width: 60%;
+    height: 60%;
+    opacity: 0.85;
+    pointer-events: none;
+}
+
+#answers {
+    position: absolute;
+    top: 24px;
+    left: 24px;
+    background: rgba(30,40,60,0.92);
+    padding: 14px 28px;
+    border-radius: 16px;
+    font-size: 1.5em;
+    z-index: 10;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+    border: 2px solid #4af;
+    color: #fff;
+    letter-spacing: 2px;
+}
+#answers span {
+    margin-right: 24px;
+    font-weight: bold;
+    color: #4af;
+    text-shadow: 0 1px 4px #2228;
+    transition: color 0.3s, transform 0.3s;
+    font-variant-numeric: tabular-nums;
+}
+.countup-anim {
+    color: #ffb300 !important;
+    animation: countupPop 0.7s cubic-bezier(.4,2,.6,1);
+    transform: scale(1.3);
+}
+@keyframes countupPop {
+    0% { color: #fff; transform: scale(1.1); }
+    60% { color: #ffb300; transform: scale(1.4); }
+    100% { color: #4af; transform: scale(1); }
+}
+
+/* 팝업 스타일 */
+#popup-bg {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0; top: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.55);
+    align-items: center;
+    justify-content: center;
+}
+#popup {
+    background: linear-gradient(135deg, #fff 80%, #e0f0ff 100%);
+    border-radius: 18px;
+    box-shadow: 0 8px 32px #4af8, 0 2px 12px rgba(0,0,0,0.22);
+    padding: 36px 32px 24px 32px;
+    min-width: 320px;
+    max-width: 90vw;
+    text-align: center;
+    font-size: 1.2em;
+    position: relative;
+    animation: popupIn 0.3s;
+}
+@keyframes popupIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+#popup input[type="text"] {
+    font-size: 1.1em;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid #4af;
+    margin-top: 18px;
+    margin-bottom: 18px;
+    width: 80%;
+    outline: none;
+    transition: border 0.2s;
+}
+#popup input[type="text"]:focus {
+    border: 2px solid #4af;
+}
+#popup button {
+    font-size: 1.1em;
+    padding: 8px 24px;
+    border-radius: 8px;
+    border: none;
+    background: #4af;
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 0 8px;
+    box-shadow: 0 2px 8px #4af4;
+    transition: background 0.2s;
+}
+#popup button:hover {
+    background: #2a8cff;
+}

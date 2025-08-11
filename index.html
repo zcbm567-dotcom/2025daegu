@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>방탈출 게임</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="transition-effect"></div>
+    <div id="confetti"></div>
+    <div id="welcome-message">환영합니다! 방탈출 게임에 오신 것을 환영합니다.<br><span style='font-size:0.6em;opacity:0.8;'>화면을 클릭하면 게임이 시작됩니다.</span></div>
+    <div id="room" style="width:1408px;height:763px;">
+        <div id="answers">
+            <span id="ans-board">?</span>
+            <span id="ans-computer">?</span>
+            <span id="ans-clock">?</span>
+            <span id="ans-speaker">?</span>
+        </div>
+        <!-- 문: 왼쪽 벽, 세로로 길쭉하게 -->
+        <div class="object" id="door" style="left:30px;top:260px;width:60px;height:220px;" title="문"></div>
+        <!-- 칠판: 중앙 -->
+        <div class="object" id="board" style="left:544px;top:200px;width:320px;height:70px;" title="칠판"></div>
+        <!-- 컴퓨터: 우측 -->
+        <div class="object" id="computer" style="left:1200px;top:420px;width:120px;height:80px;" title="컴퓨터"></div>
+        <!-- 시계: 중앙 상단(기존 위치 유지) -->
+        <div class="object" id="clock" style="left:674px;top:60px;width:60px;height:60px;" title="시계"></div>
+        <!-- 스피커: 우측 상단 -->
+        <div class="object" id="speaker" style="left:1250px;top:60px;width:90px;height:60px;" title="스피커"></div>
+    </div>
+    <audio id="fanfare-audio" src="https://cdn.pixabay.com/audio/2022/07/26/audio_124bfae5b2.mp3" preload="auto"></audio>
+    <script src="script.js"></script>
+    <script>
+    // 환영 메시지는 아무데나 클릭하면 사라짐
+    window.addEventListener('DOMContentLoaded', function() {
+        // 트랜지션 효과
+        const trans = document.getElementById('transition-effect');
+        trans.classList.add('show-trans');
+        setTimeout(() => {
+            trans.classList.remove('show-trans');
+        }, 1800);
+
+        const welcome = document.getElementById('welcome-message');
+        function hideWelcome() {
+            welcome.classList.add('hide-welcome');
+            document.removeEventListener('mousedown', hideWelcome);
+            document.removeEventListener('touchstart', hideWelcome);
+        }
+        document.addEventListener('mousedown', hideWelcome);
+        document.addEventListener('touchstart', hideWelcome);
+    });
+    </script>
